@@ -1,4 +1,4 @@
-import type { planType } from "../components/SelectedPlan";
+import type { planType } from "../types/plan.type";
 
 export const plans: planType[] = [
   {

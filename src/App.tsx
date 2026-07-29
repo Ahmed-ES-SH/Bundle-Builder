@@ -1,21 +1,16 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { STEPS } from "./constants/steps";
-import StepCard from "./components/StepCard";
-import OrderSummary from "./components/OrderSummary";
-import "./App.css";
+import StepCard from "./components/step/StepCard";
+import OrderSummary from "./components/summary/OrderSummary";
 
 import type { steps } from "./types/step.type";
-import { products } from "./constants/products";
-import { useCartStore } from "./store/CartSlice";
 
 export default function App() {
-  const { bundle, setCartItems } = useCartStore();
-
   const [activeStep, setActiveStep] = useState<steps | "">("step_1");
 
   const handleActiveStep = useCallback(
     (id: steps) => {
-      if (id == activeStep) {
+      if (id === activeStep) {
         setActiveStep("");
         return;
       }
@@ -25,15 +20,9 @@ export default function App() {
     [activeStep],
   );
 
-  useEffect(() => {
-    if (bundle.length === 0) {
-      setCartItems(products);
-    }
-  }, [bundle.length, setCartItems]);
-
   return (
-    <div className="h-screen flex flex-col itemcs-center xl:flex-row xl:items-start gap-3 xl:p-8 md:p-4 p-2 pb-12">
-      {/* contect side  */}
+    <div className="h-screen flex flex-col items-center xl:flex-row xl:items-start gap-3 xl:p-8 md:p-4 p-2 pb-12">
+      {/* content side  */}
       <div className="flex flex-col flex-1/2 gap-3">
         {STEPS.map((step, index) => {
           return (

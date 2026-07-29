@@ -1,7 +1,8 @@
-import type { steps } from "../types/step.type";
-import { useCartStore } from "../store/CartSlice";
-import { plans } from "../constants/plans";
-import { stepComponents } from "./step-content";
+import type { steps } from "../../types/step.type";
+import { useCartStore } from "../../store/cartStore";
+import { plans } from "../../constants/plans";
+import { stepComponents } from "./StepContent";
+import { useTranslation } from "../../hooks/useTranslations";
 
 interface StepCardType {
   id: steps;
@@ -31,34 +32,46 @@ export default function StepCard({
   };
 
   const count = stepCountMap[id];
+  const { t } = useTranslation();
+
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onClick(id);
+    }
+  }
 
   return (
     <div
-      className={`${isActive ? `active-step` : ""} overflow-hidden p-2  transition-all  border-border duration-300`}
+      className={`${isActive ? `active-step` : ""} overflow-hidden p-2 transition-all border-border duration-300`}
     >
-      <div onClick={() => onClick(id)} className="cursor-pointer">
-        {/* badge */}
+      <div
+        onClick={() => onClick(id)}
+        onKeyDown={handleKeyDown}
+        role="button"
+        tabIndex={0}
+        className="cursor-pointer"
+      >
         <h3 className="block border-y py-0.5 border-border border-x-transparent">
-          STEP {order} OF 4
+          {t("step.stepLabel").replace("{order}", String(order))}
         </h3>
         <div className="flex w-full justify-between  py-4 px-2">
           <div className="flex items-center gap-2">
-            <img src={icon} className="w-5 object-contain" />
+            <img src={icon} alt={title} className="w-5 object-contain" />
             <h4 className="text-xl font-semibold">{title}</h4>
           </div>
 
-          {/* arrow */}
           <div className="flex items-center gap-1">
-            <p className="text-priamry text-xs">{count} Selected</p>
+            <p className="text-primary text-xs">{t("step.countSelected").replace("{count}", String(count))}</p>
             <img
               src="/src/assets/icons/arrow-down.svg"
+              alt="Toggle step"
               className={`${isActive ? "rotate-180" : "rotate-0"} duration-300 transition-all w-3`}
             />
           </div>
         </div>
       </div>
 
-      {/* content of step */}
       <div
         className={`
       overflow-hidden

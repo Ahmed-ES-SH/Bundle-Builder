@@ -18,5 +18,4 @@ export interface product {
   learnMore: string;
   quantity?: number;
   variants?: variant[];
-  variant: variant;
 }

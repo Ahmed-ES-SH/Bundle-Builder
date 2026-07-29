@@ -3,12 +3,12 @@ import type { stepType } from "../types/step.type";
 export const STEPS: stepType[] = [
   {
     id: "step_1",
-    title: "Chosse your Cameras",
+    title: "Choose your Cameras",
     icon: "/src/assets/icons/camera.svg",
   },
   {
     id: "step_2",
-    title: "Chosse your Plan",
+    title: "Choose your Plan",
     icon: "/src/assets/icons/shield.svg",
   },
   {
