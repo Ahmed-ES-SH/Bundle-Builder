@@ -1,1 +1,38 @@
-{}
+{
+  "step": {
+    "stepLabel": "STEP {order} OF 4",
+    "countSelected": "{count} Selected"
+  },
+  "orderSummary": {
+    "review": "Review",
+    "yourSecuritySystem": "Your security system",
+    "securitySystemDesc": "Review your personalized protection system designed to keep what matters most safe.",
+    "fastShipping": "Fast Shipping",
+    "free": "FREE",
+    "noItemsSelected": "No items selected yet",
+    "chooseItems": "Choose your cameras, plan, sensors and accessories above."
+  },
+  "productCard": {
+    "learnMore": "Learn More",
+    "showLess": "Show Less"
+  },
+  "summaryFooter": {
+    "asLowAs": "as low as {price}/mo",
+    "congratsSaving": "Congrats! You're saving {savings} on your security bundle!",
+    "checkout": "Checkout",
+    "saveForLater": "Save my system for later"
+  },
+  "selectedPlan": {
+    "planLabel": "PLAN"
+  },
+  "plansGrid": {
+    "yourPlan": "YOUR PLAN"
+  },
+  "extraProtection": {
+    "title": "Add Extra Protection",
+    "description": "Optional accessories to enhance your security system."
+  },
+  "common": {
+    "free": "FREE"
+  }
+}

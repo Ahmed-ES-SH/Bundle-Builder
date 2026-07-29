@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --priamry: #4e2fd2;
+  --primary: #4e2fd2;
   --active-bg: #edf4ff;
   --border: #1f1f1f;
   --step-radius: 10px;
@@ -9,7 +9,7 @@
 }
 
 @theme inline {
-  --color-priamry: var(--priamry);
+  --color-primary: var(--primary);
   --color-active-bg: var(--active-bg);
   --color-border: var(--border);
   --color-light-border: var(--light-border);

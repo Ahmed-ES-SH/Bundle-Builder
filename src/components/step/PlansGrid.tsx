@@ -1,5 +1,5 @@
-import { defaultPlan } from "../constants/plans";
-import SelectedPlan from "./SelectedPlan";
+import { defaultPlan } from "../../constants/plans";
+import SelectedPlan from "../summary/SelectedPlan";
 
 export default function PlansGrid() {
   return (

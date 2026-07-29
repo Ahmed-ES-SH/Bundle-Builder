@@ -6,7 +6,7 @@ interface ItemBadgeProps {
 export default function ItemBadge({ content, className }: ItemBadgeProps) {
   return (
     <div
-      className={`bg-priamry text-xs w-fit text-white p-1 rounded-sm text-center className ${className}`}
+      className={`bg-primary text-xs w-fit text-white p-1 rounded-sm text-center ${className}`}
     >
       <span>{content}</span>
     </div>

@@ -1,10 +1,8 @@
-// step-content.tsx
-
-import type { steps } from "../types/step.type";
-import ExtraProtection from "./ExtraProtection";
+import type { steps } from "../../types/step.type";
+import ExtraProtection from "../product/ExtraProtection";
 import PlansGrid from "./PlansGrid";
-import ProductsGrid from "./ProductsGrid";
-import SensorsGrid from "./SensorsGrid";
+import ProductsGrid from "../product/ProductsGrid";
+import SensorsGrid from "../product/SensorsGrid";
 
 export const stepComponents = {
   step_1: ProductsGrid,

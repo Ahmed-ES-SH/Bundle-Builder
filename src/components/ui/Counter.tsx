@@ -1,4 +1,4 @@
-import { useCartStore } from "../store/CartSlice";
+import { useCartStore } from "../../store/cartStore";
 
 interface CounterProps {
   quantity: number;
@@ -17,7 +17,7 @@ export default function Counter({
     <div className="flex items-center  gap-2">
       <button
         onClick={() => decreaseQuantity(productId, variantId)}
-        disabled={quantity == 0}
+        disabled={quantity === 0}
         className="disabled:bg-gray-100  font-bold text-sm bg-gray-200 rounded-sm flex items-center justify-center size-5"
       >
         -
