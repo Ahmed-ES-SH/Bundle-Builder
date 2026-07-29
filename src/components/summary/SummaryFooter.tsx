@@ -22,7 +22,7 @@ export default function SummaryFooter() {
       <div className="group">
         <div className="flex items-center justify-between pt-6">
           <img
-            src={"/src/assets/images/warranty-badge.png"}
+            src={"/images/warranty-badge.png"}
             alt="Warranty badge"
             className="w-32 object-contain"
           />

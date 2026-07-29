@@ -23,7 +23,7 @@ export default function OrderSummary() {
   const { t } = useTranslation();
 
   return (
-    <aside className="flex-1 rounded-step bg-active-bg h-fit p-2">
+    <aside className="flex-1 w-full rounded-step bg-active-bg h-fit p-2">
       <h4>{t("orderSummary.review")}</h4>
 
       <div className="p-2 pt-4 lg:flex xl:flex-col flex-row max-xl:gap-12 w-full justify-between">
