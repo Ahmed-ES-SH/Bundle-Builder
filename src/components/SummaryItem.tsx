@@ -11,7 +11,7 @@ interface SuammryItemProps {
 
 export default function SuammryItem({ product, variant }: SuammryItemProps) {
   return (
-    <div className="flex items-center justify-between w-full">
+    <div className="flex items-center justify-between max-sm:flex-col max-sm:items-start  w-full">
       {/* left side - image + title */}
       <div className="flex items-center gap-2 flex-1">
         <div className="size-10 rounded-xs flex items-center justify-center bg-white">
@@ -28,7 +28,7 @@ export default function SuammryItem({ product, variant }: SuammryItemProps) {
       </div>
 
       {/* right side - counter + price  */}
-      <div className="flex items-center justify-between gap-2 w-fit ml-auto">
+      <div className="flex items-center max-md:self-end max-md:w-full max-md:pt-2 justify-between gap-2 w-fit ml-auto">
         <Counter
           quantity={variant?.quantity ?? product.quantity ?? 0}
           productId={product.id}
