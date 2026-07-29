@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --priamry: #4e2fd2;
+  --active-bg: #edf4ff;
+  --border: #1f1f1f;
+  --step-radius: 10px;
+  --light-border: #ced6de;
+}
+
+@theme inline {
+  --color-priamry: var(--priamry);
+  --color-active-bg: var(--active-bg);
+  --color-border: var(--border);
+  --color-light-border: var(--light-border);
+  --radius-step: var(--step-radius);
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.active-step {
+  background: var(--active-bg);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
