@@ -16,10 +16,6 @@
   --radius-step: var(--step-radius);
 }
 
-* {
-  margin: 0;
-}
-
 html {
   scroll-behavior: smooth;
 }

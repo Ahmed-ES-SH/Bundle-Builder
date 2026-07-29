@@ -1,7 +1,11 @@
+import { defaultPlan } from "../constants/plans";
+import SelectedPlan from "./SelectedPlan";
+
 export default function PlansGrid() {
   return (
-    <div className="h-[50vh] w-full flex items-center justify-center">
-      <h1>PlansGrid</h1>
+    <div className="w-full">
+      <h5 className="pb-2 text-sm text-gray-500">YOUR PLAN</h5>
+      <SelectedPlan plan={defaultPlan} />
     </div>
   );
 }

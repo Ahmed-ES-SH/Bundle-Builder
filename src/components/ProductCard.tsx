@@ -1,10 +1,10 @@
 import { useEffect } from "react";
-import type { product } from "../types/product.type";
-import Counter from "./Counter";
-import DelPrice from "./DelPrice";
 import { formatPrice } from "../helpers/formatPrice";
 import { truncateContent } from "../helpers/truncateContent";
 import { useCartStore } from "../store/CartSlice";
+import Counter from "./Counter";
+import DelPrice from "./DelPrice";
+import type { product } from "../types/product.type";
 
 interface ProductCardProps {
   product: product;
@@ -27,20 +27,20 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div
-      className={`bg-white relative h-full flex items-start gap-2 w-full justify-between p-2.75 rounded-step`}
+      className={`bg-white relative h-full flex max-md:flex-col items-start gap-2 w-full justify-between p-2.75 rounded-step`}
     >
       {/* image side  */}
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col max-md:items-center max-md:w-3/4 max-md:mx-auto">
         {/* product badge */}
         {product.badge && (
-          <span className="w-fit bg-priamry text-white rounded-full text-center px-3 py-1 text-sm">
+          <span className="w-fit bg-priamry text-white rounded-full text-center px-3 py-1 text-sm max-md:mr-auto">
             {product.badge}
           </span>
         )}
 
         <img
           src={product.image}
-          className="block flex-1 w-full h-full object-contain"
+          className="block flex-1 w-full h-full  object-contain"
         />
       </div>
       {/* content side  */}

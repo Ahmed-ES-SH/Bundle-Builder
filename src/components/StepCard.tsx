@@ -1,4 +1,6 @@
 import type { steps } from "../types/step.type";
+import { useCartStore } from "../store/CartSlice";
+import { plans } from "../constants/plans";
 import { stepComponents } from "./step-content";
 
 interface StepCardType {
@@ -18,7 +20,17 @@ export default function StepCard({
   isActive,
   onClick,
 }: StepCardType) {
+  const bundle = useCartStore((s) => s.bundle);
   const Content = stepComponents[id];
+
+  const stepCountMap: Record<steps, number> = {
+    step_1: bundle.filter((p) => p.category === "camera").length,
+    step_2: plans.length,
+    step_3: bundle.filter((p) => p.category === "sensor").length,
+    step_4: bundle.filter((p) => p.category === "accessory").length,
+  };
+
+  const count = stepCountMap[id];
 
   return (
     <div
@@ -37,9 +49,7 @@ export default function StepCard({
 
           {/* arrow */}
           <div className="flex items-center gap-1">
-            {id == "step_1" && (
-              <p className="text-priamry text-xs">2 Selected</p>
-            )}
+            <p className="text-priamry text-xs">{count} Selected</p>
             <img
               src="/src/assets/icons/arrow-down.svg"
               className={`${isActive ? "rotate-180" : "rotate-0"} duration-300 transition-all w-3`}

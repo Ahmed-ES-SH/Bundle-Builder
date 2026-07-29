@@ -5,7 +5,7 @@ export default function ProductsGrid() {
   const cartItems = useCartStore((s) => s.bundle);
   return (
     <>
-      <div className="min-h-[50vh] grid grid-cols-2  gap-3 p-2  w-full">
+      <div className="min-h-[50vh] grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3  gap-3 p-2  w-full">
         {cartItems &&
           Array.isArray(cartItems) &&
           cartItems.length > 0 &&
