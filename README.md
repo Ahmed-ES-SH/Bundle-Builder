@@ -18,15 +18,15 @@ Single-page application for configuring a security bundle — pick products, cho
 ## Prerequisites
 
 - Node.js 20+
-- pnpm 9+
+- pnpm 9+ or npm 
 
 ## Getting Started
 
 ```bash
 git clone <repo-url>
 cd bundle-builder
-pnpm install
-pnpm dev
+pnpm install or npm install
+pnpm run dev or npm run dev
 ```
 
 Open the URL shown in the terminal (default `http://localhost:5173`).
