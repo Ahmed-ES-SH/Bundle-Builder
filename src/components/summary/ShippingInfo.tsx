@@ -9,7 +9,7 @@ export default function ShippingInfo() {
     <div className="flex items-center justify-between w-full">
       <div className="flex items-center gap-1">
         <img
-          src={"/src/assets/icons/fast-shipping.svg"}
+          src={"/public/icons/fast-shipping.svg"}
           alt="Fast shipping"
           className="w-7"
         />

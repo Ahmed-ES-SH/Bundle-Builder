@@ -62,9 +62,11 @@ export default function StepCard({
           </div>
 
           <div className="flex items-center gap-1">
-            <p className="text-primary text-xs">{t("step.countSelected").replace("{count}", String(count))}</p>
+            <p className="text-primary text-xs">
+              {t("step.countSelected").replace("{count}", String(count))}
+            </p>
             <img
-              src="/src/assets/icons/arrow-down.svg"
+              src="/public/icons/arrow-down.svg"
               alt="Toggle step"
               className={`${isActive ? "rotate-180" : "rotate-0"} duration-300 transition-all w-3`}
             />
