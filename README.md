@@ -1,37 +1,44 @@
-# job-task
+# Bundle Builder
 
-Single-page application bootstrapped with Vite 8, React 19, TypeScript 6, Tailwind CSS v4, and Zustand 5.
+Single-page application for configuring a security bundle — pick products, choose plans, add sensors and accessories. Built with Vite 8, React 19, TypeScript 6, Tailwind CSS v4, and Zustand 5.
 
-## Quick Start
+> **Live preview:** [bundle-builder-nine-umber.vercel.app](https://bundle-builder-nine-umber.vercel.app)
+
+## Stack
+
+| Layer            | Technology                                |
+|------------------|------------------------------------------|
+| Frontend         | React 19                                  |
+| Build            | Vite 8 + `@vitejs/plugin-react`          |
+| Language         | TypeScript 6                              |
+| Styling          | Tailwind CSS v4 (`@tailwindcss/vite`)    |
+| State            | Zustand 5 with `persist` middleware       |
+| Package Manager  | pnpm                                      |
+
+## Prerequisites
+
+- Node.js 20+
+- pnpm 9+
+
+## Getting Started
 
 ```bash
+git clone <repo-url>
+cd bundle-builder
 pnpm install
 pnpm dev
 ```
 
 Open the URL shown in the terminal (default `http://localhost:5173`).
 
-> **Live preview:** [bundle-builder-nine-umber.vercel.app](https://bundle-builder-nine-umber.vercel.app)
+## Available Scripts
 
-## Stack
-
-| Layer | Choice |
-|-------|--------|
-| Framework | React 19 |
-| Build | Vite 8 + `@vitejs/plugin-react` |
-| Language | TypeScript 6 |
-| Styling | Tailwind CSS v4 (`@tailwindcss/vite`) |
-| State | Zustand 5 with `persist` middleware |
-| Package Manager | pnpm |
-
-## Scripts
-
-```bash
-pnpm dev       # Start dev server (default :5173)
-pnpm build     # tsc -b && vite build
-pnpm lint      # ESLint on all files
-pnpm preview   # Preview production build
-```
+| Command          | Description                        |
+|------------------|------------------------------------|
+| `pnpm dev`       | Start development server           |
+| `pnpm build`     | `tsc -b && vite build`             |
+| `pnpm preview`   | Preview production build           |
+| `pnpm lint`      | ESLint on all files                |
 
 ## Project Structure
 
@@ -40,129 +47,93 @@ src/
 ├── App.tsx                        # Root component — accordion layout
 ├── main.tsx                       # React entry point
 ├── index.css                      # Tailwind import + CSS variables + theme tokens
+├── assets/
+│   ├── icons/                     # SVG icons (arrow-down, camera, shield, etc.)
+│   └── images/                    # Product images + warranty badge
 ├── components/
-│   ├── StepCard.tsx               # Expandable step panel (header + content)
-│   ├── StepContent.tsx            # Maps step IDs to step components
-│   ├── ProductsGrid.tsx           # Step 1 content — product cards
-│   ├── PlansGrid.tsx              # Step 2 content — plan selection
-│   ├── SensorsGrid.tsx            # Step 3 content — sensor cards
-│   ├── ExtraProtection.tsx        # Step 4 content — accessory cards
-│   ├── ProductCard.tsx            # Card for a single product
-│   ├── ProductBadge.tsx           # "Save X%" badge
-│   ├── ProductVariants.tsx        # Color/style variant selector
-│   ├── ProductPricing.tsx         # Price display + quantity counter
-│   ├── Counter.tsx                # +/- quantity control
-│   ├── DelPrice.tsx               # Strikethrough price
-│   ├── OrderSummary.tsx           # Sidebar summary panel
-│   ├── SummaryGrid.tsx            # Category-based list in summary
-│   ├── SummaryItem.tsx            # Single item row in summary
-│   ├── SummaryFooter.tsx          # Total, savings, checkout button
-│   ├── SelectedPlan.tsx           # Selected plan display
-│   ├── ShippingInfo.tsx           # Shipping cost row
-│   ├── EmptySummary.tsx           # Empty state for summary
-│   └── ItemBadge.tsx              # Badge with text
-├── store/
-│   ├── cartStore.ts               # Zustand store (bundle, activeVariants, actions)
-│   └── selectors.ts               # Derived state (getCameraItems, getTotal, etc.)
-├── types/
-│   ├── product.type.ts            # product, variant interfaces
-│   ├── plan.type.ts               # planType interface
-│   └── step.type.ts               # steps union type, stepType interface
+│   ├── product/                   # Product-related components
+│   │   ├── ExtraProtection.tsx    # Step 4 — accessory cards
+│   │   ├── ProductBadge.tsx       # "Save X%" badge
+│   │   ├── ProductCard.tsx        # Single product card
+│   │   ├── ProductPricing.tsx     # Price + quantity counter
+│   │   ├── ProductVariants.tsx    # Color/style selector
+│   │   ├── ProductsGrid.tsx       # Step 1 — product grid
+│   │   └── SensorsGrid.tsx        # Step 3 — sensor grid
+│   ├── step/                      # Step-level layout
+│   │   ├── PlansGrid.tsx          # Step 2 — plan selection
+│   │   ├── StepCard.tsx           # Expandable accordion panel
+│   │   └── StepContent.tsx        # Routes step ID → step component
+│   ├── summary/                   # Order summary sidebar
+│   │   ├── EmptySummary.tsx       # Empty state
+│   │   ├── OrderSummary.tsx       # Summary panel root
+│   │   ├── SelectedPlan.tsx       # Selected plan row
+│   │   ├── ShippingInfo.tsx       # Shipping cost row
+│   │   ├── SummaryFooter.tsx      # Total, savings, checkout button
+│   │   ├── SummaryGrid.tsx        # Category-based list
+│   │   └── SummaryItem.tsx        # Single item row
+│   └── ui/                        # Reusable primitives
+│       ├── Counter.tsx            # +/- quantity control
+│       ├── DelPrice.tsx           # Strikethrough price
+│       └── ItemBadge.tsx          # Text badge
 ├── constants/
-│   ├── products.ts                # Product catalog (hardcoded)
+│   ├── icons.ts                   # Icon imports map
+│   ├── images.ts                  # Image imports map
 │   ├── plans.ts                   # Plan data (hardcoded)
+│   ├── products.ts                # Product catalog (hardcoded)
 │   └── steps.ts                   # Step definitions
-├── hooks/
-│   └── useTranslations.ts         # Type-safe translation hook
 ├── helpers/
 │   ├── formatPrice.ts             # USD currency formatting (Intl.NumberFormat)
 │   └── truncateContent.ts         # String truncation
-└── translations/
-    └── en.json                    # English translation strings
+├── hooks/
+│   └── useTranslations.ts         # Type-safe translation hook
+├── store/
+│   ├── cartStore.ts               # Zustand store (bundle, activeVariants, actions)
+│   └── selectors.ts               # Derived state (getCameraItems, getTotal, etc.)
+├── translations/
+│   └── en.json                    # English translation strings
+└── types/
+    ├── plan.type.ts               # PlanType interface
+    ├── product.type.ts            # Product, variant interfaces
+    └── step.type.ts               # Steps union type, StepType interface
 ```
 
 ## Architecture
 
 ### State Management
 
-A single Zustand store (`cartStore.ts`) holds two values:
+A single Zustand store (`cartStore.ts`) holds the `bundle` (array of products with quantities and variants) and `activeVariants` (currently selected variant per product). Actions include `setCartItems`, `setActiveVariant`, `increaseQuantity`, `decreaseQuantity`. The `persist` middleware syncs to `localStorage` under `"bundle-storage"`.
 
-- **`bundle`** — array of `product` objects, each carrying a `quantity` (for standalone items) or `variants[]` with per-variant quantities
-- **`activeVariants`** — `Record<productId, variantId>` tracking the currently selected variant per product
-
-Actions: `setCartItems`, `setActiveVariant`, `increaseQuantity`, `decreaseQuantity`. Quantity is clamped at `Math.max(0, ...)` to prevent negatives.
-
-The `persist` middleware syncs state to `localStorage` under the key `"bundle-storage"`. The custom `merge` function seeds the store with default products on first load and recalculates active variants when the bundle changes.
-
-### Selectors
-
-Derived state lives in `selectors.ts` and subscribes to specific slices of the store:
-
-- `getCameraItems`, `getSensorItems`, `getAccessoryItems` — filtered by category + non-zero quantity
-- `getSubtotal` — sum of `compareAtPrice ?? price` × quantity
-- `getTotal` — sum of `price` × quantity
-- `getSavings` — `getSubtotal - getTotal`
-- `getHasItems` — whether any item has quantity > 0
-
-Components call `useCartStore(selector)` to subscribe only to the data they need, avoiding unnecessary re-renders.
+Derived state lives in `selectors.ts` (e.g., `getCameraItems`, `getSubtotal`, `getTotal`, `getSavings`) and components subscribe to minimal slices to avoid unnecessary re-renders.
 
 ### Component Tree
 
 ```
 App
-├── StepCard (×4, one per step)
-│   ├── StepContent
-│   │   ├── ProductsGrid → ProductCard × N
-│   │   ├── PlansGrid → SelectedPlan
-│   │   ├── SensorsGrid → ProductCard × N
-│   │   └── ExtraProtection → ProductCard × N
-│   └── ProductCard
-│       ├── ProductBadge
-│       ├── ProductVariants (button group)
-│       └── ProductPricing
-│           └── Counter, DelPrice
+├── StepCard (×4)
+│   └── StepContent → ProductsGrid / PlansGrid / SensorsGrid / ExtraProtection
+│       └── ProductCard → ProductBadge, ProductVariants, ProductPricing (Counter, DelPrice)
 └── OrderSummary
-    ├── SummaryGrid → SummaryItem × N
-    │   └── SummaryItem
-    │       ├── Counter
-    │       └── DelPrice
-    ├── SelectedPlan
-    │   └── DelPrice
-    ├── ShippingInfo
-    │   └── DelPrice
+    ├── SummaryGrid → SummaryItem → Counter, DelPrice
+    ├── SelectedPlan → DelPrice
+    ├── ShippingInfo → DelPrice
     ├── EmptySummary (conditional)
-    └── SummaryFooter
-        ├── ItemBadge
-        └── DelPrice
+    └── SummaryFooter → ItemBadge, DelPrice
 ```
 
 ### Layout
 
-A single-page accordion layout with all four steps visible vertically. Clicking a step header toggles its content panel via CSS `max-height` + `opacity` transitions (500ms ease-in-out). No router — the `activeStep` is managed as local state in `App.tsx`.
-
-### Type System
-
-Domain types (`product`, `variant`, `planType`, `steps`, `stepType`) live in `src/types/`. Component prop interfaces are colocated with their component files. The `useTranslation` hook uses recursive conditional types (`NestedKeys`, `PathValue`) to provide autocomplete and type-checking on translation key paths.
-
-### Translations
-
-A custom `useTranslation` hook reads from `src/translations/en.json` and returns a `t()` function with full type safety. Keys use dot-separated paths (e.g., `"orderSummary.review"`). The `getNestedValue` helper resolves nested keys at runtime and throws on missing keys.
-
-### Styling
-
-Tailwind CSS v4 via the `@tailwindcss/vite` plugin. Custom theme tokens (`--color-primary`, `--color-active-bg`, `--color-border`, `--color-light-border`, `--radius-step`) are defined as CSS variables in `index.css` and registered in Tailwind's `@theme` directive.
+Single-page accordion — all four steps visible vertically. Clicking a step header toggles its content via CSS `max-height` + `opacity` transitions (500ms). No router; `activeStep` is local state in `App.tsx`.
 
 ### Data
 
-All product and plan data is hardcoded in `src/constants/`. Products include cameras, sensors, and accessories with metadata (price, compareAtPrice, image path, badge text, color variants with per-variant quantities). The single plan has an id, price, compareAtPrice, and logo path.
+All product and plan data is hardcoded in `src/constants/`. No API layer, no authentication, no server-side logic.
 
-## Accessibility
+### Accessibility
 
-- All interactive elements (`StepCard`, `SummaryFooter` buttons) are keyboard accessible (Enter/Space handlers, `tabIndex`, `role="button"`)
-- Disabled states are styled with `cursor-not-allowed` and reduced opacity
+- All interactive elements are keyboard accessible (Enter/Space, `tabIndex`, `role="button"`)
+- Disabled states use `cursor-not-allowed` and reduced opacity
 - Images include descriptive `alt` attributes
 - Quantity counters use native `<button>` elements with disabled state
-- Color is not the sole indicator of state (text/pricing visible alongside)
 
 ## Assumptions & Constraints
 
@@ -172,5 +143,5 @@ All product and plan data is hardcoded in `src/constants/`. Products include cam
 - No authentication, authorization, or server-side logic
 - No test suite
 - No database — Zustand persist to `localStorage` is the only persistence
-- TypeScript strict mode is not enabled; `strictNullChecks`, `noImplicitAny`, and `noUncheckedIndexedAccess` are not configured
+- TypeScript strict mode is not enabled
 - `tsconfig` sets `skipLibCheck: true` and `erasableSyntaxOnly: true` (TypeScript 6)
