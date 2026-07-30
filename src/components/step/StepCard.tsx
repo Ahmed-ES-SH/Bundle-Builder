@@ -3,6 +3,7 @@ import { useCartStore } from "../../store/cartStore";
 import { plans } from "../../constants/plans";
 import { stepComponents } from "./StepContent";
 import { useTranslation } from "../../hooks/useTranslations";
+import ArrowDown from "/src/assets/icons/arrow-down.svg";
 
 interface StepCardType {
   id: steps;
@@ -66,7 +67,7 @@ export default function StepCard({
               {t("step.countSelected").replace("{count}", String(count))}
             </p>
             <img
-              src="/public/icons/arrow-down.svg"
+              src={ArrowDown}
               alt="Toggle step"
               className={`${isActive ? "rotate-180" : "rotate-0"} duration-300 transition-all w-3`}
             />

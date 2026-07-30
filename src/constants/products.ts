@@ -1,4 +1,14 @@
 import type { product } from "../types/product.type";
+import {
+  camV4,
+  camV3,
+  floodlightV2,
+  duoDoorbell,
+  batteryCamPro,
+  motionSensor,
+  senseHub,
+  microsd256,
+} from "./images";
 
 export const products: product[] = [
   {
@@ -6,7 +16,7 @@ export const products: product[] = [
     category: "camera",
     title: "Wyze Cam v4",
     description: "The clearest Wyze Cam ever made.",
-    image: "/images/products/wyze-cam-v4.png",
+    image: camV4,
     price: 27.98,
     compareAtPrice: 35.98,
     badge: "Save 22%",
@@ -40,7 +50,7 @@ export const products: product[] = [
     category: "camera",
     title: "Wyze Cam Pan v3",
     description: "360° pan and 180° tilt security camera.",
-    image: "/images/products/wyze-cam-v3.png",
+    image: camV3,
     price: 34.98,
     compareAtPrice: 39.98,
     badge: "Save 12%",
@@ -68,7 +78,7 @@ export const products: product[] = [
     title: "Wyze Cam Floodlight v2",
     description:
       "2K floodlight camera with a 160° wide-angle view for your garage.",
-    image: "/images/products/wyze-cam-floodlight-v2.png",
+    image: floodlightV2,
     price: 69.98,
     compareAtPrice: 89.98,
     badge: "Save 22%",
@@ -95,7 +105,7 @@ export const products: product[] = [
     category: "camera",
     title: "Wyze Duo Cam Doorbell",
     description: "Two cameras. Two views. Double the porch protection.",
-    image: "/images/products/wyze-duo-cam-doorbell.png",
+    image: duoDoorbell,
     price: 69.98,
     learnMore: "#",
   },
@@ -105,7 +115,7 @@ export const products: product[] = [
     title: "Wyze Battery Cam Pro",
     description:
       "Protect anywhere. See everything in 2.5K HDR. No power outlet or electrician needed.",
-    image: "/images/products/wyze-battery-cam-pro.png",
+    image: batteryCamPro,
     price: 89.98,
     learnMore: "#",
     variants: [
@@ -130,7 +140,7 @@ export const products: product[] = [
     category: "sensor",
     title: "Wyze Sense Motion Sensor",
     description: "Motion sensor for the Wyze Sense security system.",
-    image: "/images/products/wyze-sense-motion-sensor.png",
+    image: motionSensor,
     price: 59.98,
     quantity: 2,
     compareAtPrice: 67,
@@ -141,7 +151,7 @@ export const products: product[] = [
     category: "sensor",
     title: "Wyze Sense Hub",
     description: "Hub for connecting and managing Wyze Sense devices.",
-    image: "/images/products/wyze-sense-hub.png",
+    image: senseHub,
     price: 0,
     compareAtPrice: 29.92,
     quantity: 1,
@@ -152,7 +162,7 @@ export const products: product[] = [
     category: "accessory",
     title: "Wyze MicroSD Card (256GB)",
     description: "256GB microSD card for continuous local recording.",
-    image: "/images/products/wyze-microsd-card-256gb.png",
+    image: microsd256,
     price: 41.96,
     quantity: 2,
     compareAtPrice: 56,

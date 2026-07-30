@@ -18,7 +18,7 @@ export default function ProductPricing({
   variantId,
 }: ProductPricingProps) {
   return (
-    <div className="flex items-center justify-between mt-auto w-full">
+    <div className="flex items-center justify-between  w-full">
       <Counter
         quantity={quantity}
         productId={productId}
