@@ -21,7 +21,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="bg-white relative h-full flex max-md:flex-col items-start gap-2 w-full justify-between p-2.75 rounded-step">
+    <div className="bg-white relative h-full max-h-[520px] overflow-hidden flex max-md:flex-col items-start gap-2 w-full justify-between p-2.75 rounded-step">
       <div className="flex flex-1 flex-col max-md:items-center max-md:w-3/4 max-md:mx-auto">
         <ProductBadge badge={product.badge} />
         <img
