@@ -9,6 +9,7 @@ import {
 import { useTranslation } from "../../hooks/useTranslations";
 import DelPrice from "../ui/DelPrice";
 import ItemBadge from "../ui/ItemBadge";
+import { warrantyBadge } from "../../constants/images";
 
 export default function SummaryFooter() {
   const total = useCartStore(getTotal);
@@ -22,7 +23,7 @@ export default function SummaryFooter() {
       <div className="group">
         <div className="flex items-center justify-between pt-6">
           <img
-            src={"/images/warranty-badge.png"}
+            src={warrantyBadge}
             alt="Warranty badge"
             className="w-32 object-contain"
           />
